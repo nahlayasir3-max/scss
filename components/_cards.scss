@@ -1,0 +1,49 @@
+@use "../helpers/variables" as *;
+@use "../helpers/mixins" as *;
+@use "../helpers/placeholders" as *;
+
+.pricing-card {
+  @extend %card-base;
+
+  text-align: center;
+  padding: 30px 20px;
+  border: 1px solid #eee;
+  transition: 0.3s;
+
+  h3 {
+    color: $secondary-color;
+    margin-bottom: 15px;
+  }
+
+  .price {
+    font-size: 35px;
+    font-weight: bold;
+    color: $primary-color;
+    margin-bottom: 20px;
+
+    span {
+      font-size: 14px;
+      color: $gray;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+
+    li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &--featured {
+    border: 2px solid $primary-color;
+    transform: scale(1.05);
+  }
+}

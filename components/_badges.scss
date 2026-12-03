@@ -1,0 +1,30 @@
+@use "../helpers/variables" as *;
+
+$badge-colors: (
+  primary: $primary-color,
+  success: $success-color,
+  warning: $warning-color,
+  danger: $danger-color
+);
+
+@each $name, $color in $badge-colors {
+  .badge-#{$name} {
+    display: inline-block;
+    background-color: $color;
+    color: $white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+}
+
+.pricing-card--featured {
+  position: relative;
+
+  .badge-primary {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

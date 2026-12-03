@@ -1,0 +1,65 @@
+// Transition
+@mixin transition($time: 0.3s) {
+  transition: all $time ease;
+}
+
+// Circle
+@mixin circle($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+}
+
+// Overlay
+@mixin overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Triangle
+@mixin arrow($direction, $size, $color) {
+  width: 0;
+  height: 0;
+  border: $size solid transparent;
+
+  @if $direction == top {
+    border-bottom-color: $color;
+  } @else if $direction == bottom {
+    border-top-color: $color;
+  } @else if $direction == left {
+    border-right-color: $color;
+  } @else if $direction == right {
+    border-left-color: $color;
+  }
+}
+
+// Keyframes
+@mixin keyframe($name) {
+  @keyframes #{$name} {
+    @content;
+  }
+}
+
+// Responsive
+@mixin breakpoints($point) {
+  @if $point == mobile {
+    @media (max-width: 575px) {
+      @content;
+    }
+  } @else if $point == small {
+    @media (min-width: 576px) and (max-width: 767px) {
+      @content;
+    }
+  } @else if $point == medium {
+    @media (min-width: 768px) and (max-width: 991px) {
+      @content;
+    }
+  } @else if $point == large {
+    @media (min-width: 992px) {
+      @content;
+    }
+  }
+}

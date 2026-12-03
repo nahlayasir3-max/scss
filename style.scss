@@ -1,0 +1,130 @@
+@use "helpers/variables" as *;
+@use "helpers/functions" as *;
+@use "helpers/mixins" as *;
+@use "helpers/placeholders" as *;
+
+@use "layout/grid";
+@use "layout/header";
+@use "layout/footer";
+
+@use "components/buttons";
+@use "components/badges";
+@use "components/cards";
+
+@use "utilities/helpers";
+
+@use "pages/pricing";
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-stack;
+  background-color: #f8f9fc;
+  color: $secondary-color;
+  line-height: 1.6;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+
+  h1 {
+    font-size: px-to-rem(45px);
+    margin-bottom: 20px;
+  }
+
+  p {
+    color: $gray;
+    max-width: 600px;
+    margin: auto;
+  }
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-secondary {
+  background-color: $secondary-color;
+  color: $white;
+  padding: 12px 25px;
+  border-radius: $border-radius;
+  text-decoration: none;
+}
+
+.features,
+.pricing,
+.ui-kit {
+  padding: 60px 5%;
+  text-align: center;
+}
+
+.section-heading {
+  margin-bottom: 40px;
+
+  h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: $gray;
+  }
+}
+
+.feature-card {
+  background-color: $white;
+  padding: 30px 20px;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+  height: 100%;
+
+  h3 {
+    margin: 15px 0;
+  }
+
+  p {
+    color: $gray;
+  }
+}
+
+.ui-kit {
+  background-color: $white;
+
+  .btn-primary,
+  .btn-success,
+  .btn-warning,
+  .btn-danger {
+    margin: 10px;
+  }
+}
+
+@include breakpoints(mobile) {
+  .hero {
+    padding: 55px 15px;
+
+    h1 {
+      font-size: 30px;
+    }
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .features,
+  .pricing,
+  .ui-kit {
+    padding: 40px 15px;
+  }
+}
+

@@ -1,0 +1,11 @@
+@use "../helpers/variables" as *;
+
+body {
+  @if $theme == "light" {
+    background-color: white;
+    color: #25243a;
+  } @else if $theme == "dark" {
+    background-color: #25243a;
+    color: white;
+  }
+}
